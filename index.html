@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dinamita POS · Ventas (Demo enlazada a Inventario)</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header>
+  <h1>Dinamita POS · Ventas</h1>
+  <div class="badges">
+    <span class="tag">Demo</span>
+    <a id="btnMovs" class="tag action" href="#" title="Ver movimientos guardados">Movs</a>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="row">
+      <label for="producto">Producto</label>
+      <select id="producto"></select>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="precio">Precio</label>
+        <input id="precio" type="number" inputmode="decimal" placeholder="0" />
+      </div>
+      <div>
+        <label for="qty">Cantidad</label>
+        <input id="qty" type="number" inputmode="numeric" value="1" min="1"/>
+      </div>
+    </div>
+    <button id="agregar" class="primary">Agregar al carrito</button>
+  </section>
+
+  <section class="panel">
+    <h2>Carrito</h2>
+    <table class="table" id="tabla">
+      <thead>
+        <tr>
+          <th>Producto</th><th>Precio</th><th>Cant.</th><th>Subtotal</th><th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" class="right">Total:</td>
+          <td id="total">$0.00</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="actions">
+      <button id="cancelar">Cancelar</button>
+      <button id="cobrar" class="primary">Cobrar</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small>Datos locales (localStorage). Al cobrar, se descuenta stock, se registra el movimiento y se genera ticket.</small>
+</footer>
+
+<script src="ventas.js"></script>
+</body>
+</html>
